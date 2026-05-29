@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AutomationOS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --border:#e5e7eb;
+
+      --text:#111827;
+      --muted:#6b7280;
+
+      --green:#10b981;
+      --blue:#3b82f6;
+      --purple:#8b5cf6;
+      --orange:#f59e0b;
+      --red:#ef4444;
+
+      --shadow:
+      0 10px 30px rgba(15,23,42,0.05);
+
+      --hover:
+      0 15px 40px rgba(15,23,42,0.08);
+
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+
+      width:280px;
+      background:white;
+      border-right:1px solid var(--border);
+
+      padding:30px 20px;
+
+      position:fixed;
+      left:0;
+      top:0;
+      bottom:0;
+
+      overflow-y:auto;
+
+      z-index:100;
+
+    }
+
+    .logo{
+
+      display:flex;
+      align-items:center;
+      gap:12px;
+
+      margin-bottom:40px;
+
+      font-size:24px;
+      font-weight:800;
+
+    }
+
+    .logo-dot{
+
+      width:14px;
+      height:14px;
+      border-radius:50%;
+
+      background:var(--green);
+
+    }
+
+    .menu-group{
+      margin-bottom:32px;
+    }
+
+    .menu-title{
+
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+
+      color:#9ca3af;
+
+      margin-bottom:14px;
+      padding-left:12px;
+
+    }
+
+    .menu-item{
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:14px 16px;
+      border-radius:14px;
+
+      margin-bottom:8px;
+
+      cursor:pointer;
+      transition:0.25s;
+
+      color:#4b5563;
+
+    }
+
+    .menu-item:hover,
+    .menu-item.active{
+
+      background:#f3f6fb;
+      color:black;
+
+    }
+
+    .badge{
+
+      background:#eef2ff;
+      color:#4f46e5;
+
+      padding:4px 10px;
+      border-radius:999px;
+
+      font-size:12px;
+      font-weight:600;
+
+    }
+
+    /* MAIN */
+
+    .main{
+
+      flex:1;
+      margin-left:280px;
+
+      padding:32px;
+
+    }
+
+    .page{
+      display:none;
+      animation:fade 0.25s ease;
+    }
+
+    .page.active{
+      display:block;
+    }
+
+    @keyframes fade{
+
+      from{
+        opacity:0;
+        transform:translateY(6px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    /* TOPBAR */
+
+    .topbar{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      margin-bottom:30px;
+      gap:20px;
+
+    }
+
+    .title h1{
+
+      font-size:36px;
+      font-weight:800;
+
+      margin-bottom:10px;
+
+    }
+
+    .title p{
+      color:var(--muted);
+    }
+
+    .status{
+
+      display:flex;
+      align-items:center;
+      gap:10px;
+
+      background:#ecfdf5;
+      color:var(--green);
+
+      padding:14px 20px;
+      border-radius:14px;
+
+      border:1px solid #d1fae5;
+
+      font-weight:600;
+
+    }
+
+    .pulse{
+
+      width:10px;
+      height:10px;
+
+      border-radius:50%;
+      background:var(--green);
+
+      animation:pulse 2s infinite;
+
+    }
+
+    @keyframes pulse{
+
+      0%{
+        box-shadow:0 0 0 0 rgba(16,185,129,0.5);
+      }
+
+      70%{
+        box-shadow:0 0 0 10px rgba(16,185,129,0);
+      }
+
+      100%{
+        box-shadow:0 0 0 0 rgba(16,185,129,0);
+      }
+
+    }
+
+    /* STATS */
+
+    .stats{
+
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+
+      gap:20px;
+      margin-bottom:30px;
+
+    }
+
+    .card{
+
+      background:white;
+      border:1px solid var(--border);
+
+      border-radius:24px;
+      padding:24px;
+
+      box-shadow:var(--shadow);
+
+      transition:0.25s;
+
+    }
+
+    .card:hover{
+
+      transform:translateY(-4px);
+      box-shadow:var(--hover);
+
+    }
+
+    .card-title{
+
+      color:var(--muted);
+      margin-bottom:16px;
+
+    }
+
+    .card-value{
+
+      font-size:40px;
+      font-weight:800;
+
+    }
+
+    .green{ color:var(--green); }
+    .blue{ color:var(--blue); }
+    .purple{ color:var(--purple); }
+    .orange{ color:var(--orange); }
+
+    /* SECTION */
+
+    .section{
+
+      background:white;
+      border:1px solid var(--border);
+
+      border-radius:28px;
+      padding:24px;
+
+      box-shadow:var(--shadow);
+
+      margin-bottom:24px;
+
+    }
+
+    .section-header{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      margin-bottom:24px;
+
+    }
+
+    .section-title{
+
+      font-size:24px;
+      font-weight:700;
+
+    }
+
+    /* GRID */
+
+    .grid{
+
+      display:grid;
+      grid-template-columns:1.8fr 1fr;
+      gap:24px;
+
+    }
+
+    /* AUTOMATIONS */
+
+    .automation-list{
+
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+
+    }
+
+    .automation{
+
+      background:#fbfcfe;
+      border:1px solid #edf2f7;
+
+      border-radius:22px;
+      padding:22px;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      transition:0.25s;
+
+    }
+
+    .automation:hover{
+
+      transform:translateY(-3px);
+      background:white;
+      box-shadow:var(--hover);
+
+    }
+
+    .automation-left{
+
+      display:flex;
+      align-items:center;
+      gap:18px;
+
+    }
+
+    .indicator{
+
+      width:14px;
+      height:14px;
+      border-radius:50%;
+
+    }
+
+    .on{
+      background:var(--green);
+    }
+
+    .off{
+      background:#cbd5e1;
+    }
+
+    .automation h4{
+
+      font-size:18px;
+      margin-bottom:6px;
+
+    }
+
+    .automation p{
+
+      color:var(--muted);
+      font-size:14px;
+
+    }
+
+    /* TAGS */
+
+    .tags{
+
+      display:flex;
+      gap:8px;
+
+      margin-top:10px;
+      flex-wrap:wrap;
+
+    }
+
+    .tag{
+
+      background:#eef2ff;
+      color:#4f46e5;
+
+      padding:6px 10px;
+      border-radius:999px;
+
+      font-size:12px;
+      font-weight:600;
+
+    }
+
+    /* SWITCH */
+
+    .switch{
+
+      width:58px;
+      height:32px;
+
+      background:#dbeafe;
+      border-radius:999px;
+
+      position:relative;
+      cursor:pointer;
+
+      transition:0.3s;
+
+    }
+
+    .switch::before{
+
+      content:'';
+
+      width:24px;
+      height:24px;
+
+      background:white;
+      border-radius:50%;
+
+      position:absolute;
+
+      top:4px;
+      left:4px;
+
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+
+      transition:0.3s;
+
+    }
+
+    .switch.active{
+      background:var(--green);
+    }
+
+    .switch.active::before{
+      left:30px;
+    }
+
+    .switch.sending{
+      opacity:0.5;
+      pointer-events:none;
+    }
+
+    .automation.has-issue{
+      border-color:#fecaca;
+      background:#fffbfb;
+    }
+
+    .tag.warn{
+      background:#fef3c7;
+      color:#b45309;
+    }
+
+    .tag.error{
+      background:#fee2e2;
+      color:#b91c1c;
+    }
+
+    /* LOGS */
+
+    .log-list{
+
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+
+    }
+
+    .log{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:14px;
+
+      border-radius:14px;
+
+      background:#f8fafc;
+
+    }
+
+    .success{
+      color:var(--green);
+      font-weight:600;
+    }
+
+    .warning{
+      color:var(--orange);
+      font-weight:600;
+    }
+
+    /* SETTINGS */
+
+    .setting{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:18px 0;
+
+      border-bottom:1px solid var(--border);
+
+    }
+
+    /* MOBILE */
+
+    .mobile-nav{
+      display:none;
+    }
+
+    @media(max-width:1100px){
+
+      .stats{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:850px){
+
+      .sidebar{
+        display:none;
+      }
+
+      .main{
+        margin-left:0;
+        padding-bottom:90px;
+      }
+
+      .mobile-nav{
+
+        position:fixed;
+        bottom:0;
+        left:0;
+        right:0;
+
+        display:flex;
+        justify-content:space-around;
+
+        background:white;
+        border-top:1px solid var(--border);
+
+        padding:16px;
+
+        z-index:999;
+
+      }
+
+      .mobile-item{
+
+        cursor:pointer;
+        color:var(--muted);
+
+      }
+
+      .mobile-item.active{
+        color:black;
+        font-weight:600;
+      }
+
+    }
+
+    @media(max-width:700px){
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+      .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .main{
+        padding:20px;
+      }
+
+    }
+
+    .topbar-actions{
+
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+
+    }
+
+    .topbar-actions span{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .btn{
+
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+
+      background:var(--blue);
+      color:white;
+
+      border:none;
+      border-radius:12px;
+
+      padding:12px 18px;
+
+      font-family:inherit;
+      font-size:14px;
+      font-weight:600;
+
+      cursor:pointer;
+      transition:0.2s;
+
+    }
+
+    .btn:hover{
+      background:#2563eb;
+    }
+
+    .btn:disabled{
+      opacity:0.6;
+      cursor:not-allowed;
+    }
+
+    .btn-outline{
+
+      background:white;
+      color:var(--text);
+      border:1px solid var(--border);
+
+    }
+
+    .btn-outline:hover{
+      background:#f9fafb;
+    }
+
+    .status.offline{
+      background:#fef2f2;
+      color:var(--red);
+      border-color:#fecaca;
+    }
+
+    .status.offline .pulse{
+      background:var(--red);
+      animation:none;
+    }
+
+    .dashboard-loading,
+    .dashboard-error{
+
+      text-align:center;
+      padding:32px 24px;
+      color:var(--muted);
+
+    }
+
+    .dashboard-error{
+      color:var(--red);
+    }
+
+    .spinner{
+
+      width:32px;
+      height:32px;
+
+      border:3px solid #e5e7eb;
+      border-top-color:var(--blue);
+      border-radius:50%;
+
+      margin:0 auto 12px;
+
+      animation:spin 0.8s linear infinite;
+
+    }
+
+    @keyframes spin{
+      to{ transform:rotate(360deg); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-dot"></div>
+      AutomationOS
+    </div>
+
+    <div class="menu-group">
+
+      <div class="menu-title">Overview</div>
+
+      <div class="menu-item active" data-page="dashboard">
+        Dashboard
+      </div>
+
+      <div class="menu-item" data-page="logs">
+        Logs
+      </div>
+
+      <div class="menu-item" data-page="settings">
+        Settings
+      </div>
+
+    </div>
+
+    <div class="menu-group">
+
+      <div class="menu-title">Email Systems</div>
+
+      <div class="menu-item" data-page="gmail">
+        Gmail Atsakymas
+      </div>
+
+      <div class="menu-item" data-page="invoice">
+        Invoice Automation
+      </div>
+
+      <div class="menu-item" data-page="outlook">
+        Outlook Drafts
+      </div>
+
+    </div>
+
+    <div class="menu-group">
+
+      <div class="menu-title">Telegram AI</div>
+
+      <div class="menu-item" data-page="receipts">
+        Čekių Skaitymas
+      </div>
+
+      <div class="menu-item" data-page="photo">
+        Photo Atpažinimas
+      </div>
+
+      <div class="menu-item" data-page="sales">
+        Pardavimų Analizė
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+
+    <div class="page active" id="dashboard">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Automation Control Center</h1>
+          <p>Email ir Telegram AI automatizacijų valdymas</p>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="dashboard-updated">Kraunama...</span>
+          <button class="btn btn-outline" id="dashboard-refresh" type="button">Atnaujinti</button>
+          <div class="status" id="dashboard-status">
+            <div class="pulse"></div>
+            <span id="dashboard-status-text">Kraunama...</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="card">
+          <div class="card-title">Automatizacijų</div>
+          <div class="card-value" id="dash-total">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Aktyvios</div>
+          <div class="card-value green" id="dash-active">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Neaktyvios</div>
+          <div class="card-value orange" id="dash-inactive">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Aktyvumo %</div>
+          <div class="card-value purple" id="dash-percent">—</div>
+        </div>
+
+      </div>
+
+      <div class="grid">
+
+        <div class="section">
+
+          <div class="section-header">
+            <div class="section-title">Automatizacijos</div>
+          </div>
+
+          <div id="dashboard-loading" class="dashboard-loading">
+            <div class="spinner"></div>
+            <p>Kraunami duomenys iš n8n...</p>
+          </div>
+
+          <div id="dashboard-error" class="dashboard-error" style="display:none">
+            <p id="dashboard-error-msg">Nepavyko gauti duomenų.</p>
+            <button class="btn" id="dashboard-retry" type="button" style="margin-top:12px">Bandyti dar kartą</button>
+          </div>
+
+          <div class="automation-list" id="dashboard-automations"></div>
+
+        </div>
+
+        <div>
+
+          <div class="section">
+
+            <div class="section-header">
+              <div class="section-title">Santrauka</div>
+            </div>
+
+            <div class="log-list">
+
+              <div class="log">
+                <span>Su Workflow ID</span>
+                <strong id="dash-with-workflow">—</strong>
+              </div>
+
+              <div class="log">
+                <span>Be Workflow ID</span>
+                <strong id="dash-without-workflow">—</strong>
+              </div>
+
+              <div class="log">
+                <span>Aktyvumo santykis</span>
+                <strong id="dash-ratio">—</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- GMAIL PAGE -->
+
+    <div class="page" id="gmail">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Gmail Atsakymas</h1>
+          <p>Automatiniai AI atsakymai į Gmail laiškus</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="automation-list">
+
+          <div class="automation">
+
+            <div class="automation-left">
+
+              <div class="indicator on"></div>
+
+              <div>
+                <h4>AI Auto Reply</h4>
+                <p>GPT generuoja atsakymus automatiškai</p>
+              </div>
+
+            </div>
+
+            <div class="switch active"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- INVOICE PAGE -->
+
+    <div class="page" id="invoice">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Invoice Automation</h1>
+          <p>Sąskaitų generavimas ir siuntimas</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Invoices today</span>
+            <strong>24</strong>
+          </div>
+
+          <div class="log">
+            <span>Sent successfully</span>
+            <strong>24</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- OUTLOOK PAGE -->
+
+    <div class="page" id="outlook">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Outlook Drafts</h1>
+          <p>Automatiniai Outlook draft laiškai</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Drafts created</span>
+            <strong>12</strong>
+          </div>
+
+          <div class="log">
+            <span>Pending approval</span>
+            <strong>3</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RECEIPTS PAGE -->
+
+    <div class="page" id="receipts">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Telegram Čekių Skaitymas</h1>
+          <p>OCR workflow Telegram čekiams</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Scanned receipts</span>
+            <strong>182</strong>
+          </div>
+
+          <div class="log">
+            <span>Pending processing</span>
+            <strong>4</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- PHOTO PAGE -->
+
+    <div class="page" id="photo">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Telegram Photo Atpažinimas</h1>
+          <p>Image recognition workflow</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Photos analyzed</span>
+            <strong>391</strong>
+          </div>
+
+          <div class="log">
+            <span>Recognition queue</span>
+            <strong>2</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SALES PAGE -->
+
+    <div class="page" id="sales">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Telegram Pardavimų Analizė</h1>
+          <p>Automatinės AI pardavimų ataskaitos</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Reports generated</span>
+            <strong>18</strong>
+          </div>
+
+          <div class="log">
+            <span>Today's revenue</span>
+            <strong>€4,280</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LOGS PAGE -->
+
+    <div class="page" id="logs">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Logs</h1>
+          <p>Sistemos aktyvumo logai</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="log-list">
+
+          <div class="log">
+            <span>Čekis nuskaitytas</span>
+            <span>12:24</span>
+          </div>
+
+          <div class="log">
+            <span>Invoice išsiųsta</span>
+            <span>12:21</span>
+          </div>
+
+          <div class="log">
+            <span>Photo analyzed</span>
+            <span>12:18</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SETTINGS PAGE -->
+
+    <div class="page" id="settings">
+
+      <div class="topbar">
+
+        <div class="title">
+          <h1>Settings</h1>
+          <p>Sistemos nustatymai</p>
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <div class="setting">
+          <span>Realtime Monitoring</span>
+          <div class="switch active"></div>
+        </div>
+
+        <div class="setting">
+          <span>Email Notifications</span>
+          <div class="switch active"></div>
+        </div>
+
+        <div class="setting">
+          <span>Telegram Alerts</span>
+          <div class="switch"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- MOBILE NAV -->
+
+  <div class="mobile-nav">
+
+    <div class="mobile-item active" data-page="dashboard">
+      Dashboard
+    </div>
+
+    <div class="mobile-item" data-page="gmail">
+      Gmail
+    </div>
+
+    <div class="mobile-item" data-page="logs">
+      Logs
+    </div>
+
+    <div class="mobile-item" data-page="settings">
+      Settings
+    </div>
+
+  </div>
+
+  <script>
+
+    // PAGE SWITCHING
+
+    const menuItems = document.querySelectorAll('[data-page]');
+    const pages = document.querySelectorAll('.page');
+
+    menuItems.forEach(item => {
+
+      item.addEventListener('click', () => {
+
+        const target = item.dataset.page;
+
+        // remove active
+
+        menuItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+
+        // hide pages
+
+        pages.forEach(page => {
+          page.classList.remove('active');
+        });
+
+        // show target page
+
+        document
+          .getElementById(target)
+          .classList.add('active');
+
+      });
+
+    });
+
+    // DASHBOARD — n8n webhook (Google Sheets)
+
+    const WEBHOOK_URL = 'https://n8n-production-f068.up.railway.app/webhook/3252e6c6-e678-47a0-b828-3e481a3f7ad3';
+    const TOGGLE_WEBHOOK_URL = 'https://n8n-production-f068.up.railway.app/webhook/4ce7a6e9-6c3e-4a53-84c6-1366a0a4160e';
+
+    let automationsData = [];
+
+    function isStatusActive(value){
+
+      if(value === true || value === 1) return true;
+      const s = String(value).trim().toUpperCase();
+      return s === 'TRUE' || s === '1' || s === 'YES' || s === 'ON';
+
+    }
+
+    function statusForSheet(active){
+      return active ? 'TRUE' : 'FALSE';
+    }
+
+    function normalizeRow(row){
+
+      const workflowId = row.Workflow_ID ?? row.workflow_id ?? row.workflowId ?? '';
+
+      return {
+        ...row,
+        ID: row.ID ?? row.id,
+        Statusas: row.Statusas ?? row.status,
+        Pavadinimas: row.Pavadinimas ?? row.pavadinimas,
+        Workflow_ID: workflowId && String(workflowId).trim()
+      };
+
+    }
+
+    function getDuplicateWorkflowMap(data){
+
+      const map = {};
+
+      data.forEach(row => {
+
+        const wid = row.Workflow_ID;
+
+        if(!wid) return;
+
+        if(!map[wid]) map[wid] = [];
+        map[wid].push(row.Pavadinimas || ('ID ' + row.ID));
+
+      });
+
+      return Object.fromEntries(
+        Object.entries(map).filter(([, names]) => names.length > 1)
+      );
+
+    }
+
+    function getWorkflowIssues(row, duplicateMap){
+
+      const issues = [];
+      const wid = row.Workflow_ID;
+
+      if(!wid){
+        issues.push({ type: 'error', text: 'Nėra Workflow_ID' });
+        return issues;
+      }
+
+      if(!/^[a-zA-Z0-9]{10,22}$/.test(wid)){
+        issues.push({ type: 'warn', text: 'Įtartinas Workflow_ID formatas' });
+      }
+
+      if(duplicateMap[wid]){
+        issues.push({
+          type: 'error',
+          text: 'Workflow_ID dubliuojasi: ' + duplicateMap[wid].join(', ')
+        });
+      }
+
+      return issues;
+
+    }
+
+    const dashLoading = document.getElementById('dashboard-loading');
+    const dashError = document.getElementById('dashboard-error');
+    const dashErrorMsg = document.getElementById('dashboard-error-msg');
+    const dashAutomations = document.getElementById('dashboard-automations');
+    const dashUpdated = document.getElementById('dashboard-updated');
+    const dashRefreshBtn = document.getElementById('dashboard-refresh');
+    const dashRetryBtn = document.getElementById('dashboard-retry');
+    const dashStatus = document.getElementById('dashboard-status');
+    const dashStatusText = document.getElementById('dashboard-status-text');
+
+    function getTags(name){
+
+      const n = (name || '').toLowerCase();
+      const tags = [];
+
+      if(n.includes('gmail')) tags.push('Gmail', 'AI');
+      else if(n.includes('invoice')) tags.push('Invoice');
+      else if(n.includes('outlook')) tags.push('Outlook');
+      else if(n.includes('telegram')) tags.push('Telegram');
+      if(n.includes('ček') || n.includes('cek')) tags.push('OCR');
+      if(n.includes('photo')) tags.push('Vision');
+      if(n.includes('pardav')) tags.push('Analytics');
+
+      return tags.length ? tags : ['Automation'];
+
+    }
+
+    function updateDashboardStats(data){
+
+      const total = data.length;
+      const active = data.filter(row => isStatusActive(row.Statusas)).length;
+      const inactive = total - active;
+      const withWorkflow = data.filter(row => row.Workflow_ID && String(row.Workflow_ID).trim()).length;
+      const activePercent = total ? Math.round((active / total) * 100) : 0;
+
+      document.getElementById('dash-total').textContent = total;
+      document.getElementById('dash-active').textContent = active;
+      document.getElementById('dash-inactive').textContent = inactive;
+      document.getElementById('dash-percent').textContent = activePercent + '%';
+      document.getElementById('dash-with-workflow').textContent = withWorkflow;
+      document.getElementById('dash-without-workflow').textContent = total - withWorkflow;
+      document.getElementById('dash-ratio').textContent = active + ' / ' + total;
+
+      if(active > 0){
+        dashStatus.classList.remove('offline');
+        dashStatusText.textContent = active + ' aktyvios';
+      }else{
+        dashStatus.classList.add('offline');
+        dashStatusText.textContent = 'Visos neaktyvios';
+      }
+
+    }
+
+    function renderDashboard(data){
+
+      automationsData = data.map(normalizeRow);
+      const duplicateMap = getDuplicateWorkflowMap(automationsData);
+      updateDashboardStats(automationsData);
+
+      dashAutomations.innerHTML = automationsData.map(row => {
+
+        const isActive = isStatusActive(row.Statusas);
+        const name = row.Pavadinimas || 'Automatizacija';
+        const workflowId = row.Workflow_ID && String(row.Workflow_ID).trim();
+        const issues = getWorkflowIssues(row, duplicateMap);
+        const hasIssue = issues.some(i => i.type === 'error');
+
+        const tags = getTags(name).map(t => `<div class="tag">${t}</div>`).join('');
+        const issueTags = issues.map(
+          i => `<div class="tag ${i.type === 'error' ? 'error' : 'warn'}">${i.text}</div>`
+        ).join('');
+
+        return `
+          <div class="automation ${hasIssue ? 'has-issue' : ''}" data-id="${row.ID}" data-workflow-id="${workflowId || ''}" data-row-number="${row.row_number || ''}">
+            <div class="automation-left">
+              <div class="indicator ${isActive ? 'on' : 'off'}"></div>
+              <div>
+                <h4>${name}</h4>
+                <p>${workflowId ? 'Workflow: ' + workflowId : 'Workflow ID nepriskirtas'}</p>
+                <div class="tags">${tags}${issueTags}</div>
+              </div>
+            </div>
+            <div class="switch ${isActive ? 'active' : ''}"></div>
+          </div>
+        `;
+
+      }).join('');
+
+    }
+
+    function setAutomationUI(automationEl, active){
+
+      const switchEl = automationEl.querySelector('.switch');
+      const indicator = automationEl.querySelector('.indicator');
+
+      switchEl.classList.toggle('active', active);
+      indicator.classList.toggle('on', active);
+      indicator.classList.toggle('off', !active);
+
+    }
+
+    function buildTogglePayload(row, automationEl, status){
+
+      const workflowId = (
+        row.Workflow_ID && String(row.Workflow_ID).trim()
+      ) || automationEl.dataset.workflowId || '';
+
+      const rowId = row.ID ?? automationEl.dataset.id;
+
+      return {
+        id: Number(rowId),
+        status: status,
+        workflowId: workflowId
+      };
+
+    }
+
+    async function postToToggleWebhook(payload, asForm){
+
+      if(asForm){
+
+        const form = new URLSearchParams();
+
+        form.set('id', String(payload.id));
+        form.set('status', payload.status);
+        form.set('workflowId', payload.workflowId);
+
+        return fetch(TOGGLE_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: form.toString()
+        });
+
+      }
+
+      return fetch(TOGGLE_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+    }
+
+    async function verifySheetStatus(rowId, expectedActive){
+
+      for(let attempt = 0; attempt < 3; attempt++){
+
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
+        const response = await fetch(WEBHOOK_URL, { mode: 'cors' });
+
+        if(!response.ok) continue;
+
+        const data = await response.json();
+
+        if(!Array.isArray(data)) continue;
+
+        const sheetRow = data.map(normalizeRow).find(
+          r => String(r.ID) === String(rowId)
+        );
+
+        if(sheetRow && isStatusActive(sheetRow.Statusas) === expectedActive){
+          return true;
+        }
+
+      }
+
+      return false;
+
+    }
+
+    async function toggleAutomation(row, sw, automationEl){
+
+      const previousStatus = isStatusActive(row.Statusas);
+      const newStatus = !previousStatus;
+      const status = statusForSheet(newStatus);
+      const payload = buildTogglePayload(row, automationEl, status);
+      const workflowId = payload.workflowId;
+
+      if(!workflowId){
+        alert('Šiai automatizacijai nėra Workflow_ID Google Sheets lentelėje.');
+        setAutomationUI(automationEl, previousStatus);
+        return;
+      }
+
+      const duplicateMap = getDuplicateWorkflowMap(automationsData);
+      const issues = getWorkflowIssues(row, duplicateMap);
+      const duplicateIssue = issues.find(i => i.text.includes('dubliuojasi'));
+
+      if(duplicateIssue){
+        setAutomationUI(automationEl, previousStatus);
+        alert(
+          '„' + (row.Pavadinimas || 'Automatizacija') + '“ negalima perjungti:\n\n' +
+          duplicateIssue.text + '\n\n' +
+          'Google Sheets stulpelyje Workflow_ID kiekviena eilutė turi turėti UNIKALŲ n8n workflow ID ' +
+          '(n8n → atidarykite workflow → ID iš URL).'
+        );
+        return;
+      }
+
+      sw.classList.add('sending');
+
+      try{
+
+        let response = await postToToggleWebhook(payload, false);
+        let responseText = await response.text();
+
+        if(!response.ok){
+          response = await postToToggleWebhook(payload, true);
+          responseText = await response.text();
+        }
+
+        if(!response.ok){
+          throw new Error('HTTP ' + response.status + (responseText ? ': ' + responseText : ''));
+        }
+
+        const verified = await verifySheetStatus(payload.id, newStatus);
+
+        if(!verified){
+          throw new Error(
+            '„' + (row.Pavadinimas || 'Automatizacija') + '“ (Workflow_ID: ' + workflowId + '): ' +
+            'n8n gavo užklausą, bet statusas Sheets nepasikeitė arba workflow nepavyko įjungti. ' +
+            'n8n Executions → dažniausia klaida „Publish a workflow“ — neteisingas Workflow_ID.'
+          );
+        }
+
+        row.Statusas = status;
+        setAutomationUI(automationEl, newStatus);
+        updateDashboardStats(automationsData);
+        await loadDashboard(true);
+        dashUpdated.textContent = 'Išsaugota ir sinchronizuota: ' + new Date().toLocaleString('lt-LT');
+
+      }catch(err){
+
+        setAutomationUI(automationEl, previousStatus);
+
+        try{
+          await loadDashboard(true);
+        }catch(e){}
+
+        alert(
+          'Nepavyko atnaujinti: ' + (row.Pavadinimas || 'Automatizacija') +
+          '\nWorkflow_ID: ' + workflowId +
+          '\n\n' + err.message
+        );
+
+      }finally{
+
+        sw.classList.remove('sending');
+
+      }
+
+    }
+
+    async function loadDashboard(silent){
+
+      if(!silent){
+        dashLoading.style.display = 'block';
+        dashError.style.display = 'none';
+        dashAutomations.innerHTML = '';
+      }
+
+      dashRefreshBtn.disabled = true;
+
+      try{
+
+        const response = await fetch(WEBHOOK_URL);
+
+        if(!response.ok){
+          throw new Error('HTTP ' + response.status);
+        }
+
+        const data = await response.json();
+
+        if(!Array.isArray(data)){
+          throw new Error('Netinkamas duomenų formatas');
+        }
+
+        renderDashboard(data);
+
+        if(!silent){
+          dashLoading.style.display = 'none';
+        }
+
+        dashUpdated.textContent = 'Atnaujinta: ' + new Date().toLocaleString('lt-LT');
+
+      }catch(err){
+
+        if(!silent){
+          dashLoading.style.display = 'none';
+          dashError.style.display = 'block';
+          dashErrorMsg.textContent = 'Nepavyko gauti duomenų: ' + err.message;
+        }
+
+        dashUpdated.textContent = 'Duomenų nėra';
+        dashStatus.classList.add('offline');
+        dashStatusText.textContent = 'Neprisijungta';
+
+      }finally{
+
+        dashRefreshBtn.disabled = false;
+
+      }
+
+    }
+
+    dashRefreshBtn.addEventListener('click', loadDashboard);
+    dashRetryBtn.addEventListener('click', loadDashboard);
+    loadDashboard();
+
+    // SWITCHES (event delegation)
+
+    document.addEventListener('click', e => {
+
+      const sw = e.target.closest('.switch');
+
+      if(!sw || sw.classList.contains('sending')) return;
+
+      const dashboardAutomation = sw.closest('#dashboard-automations .automation');
+
+      if(dashboardAutomation){
+
+        e.preventDefault();
+
+        const row = automationsData.find(
+          r => String(r.ID) === String(dashboardAutomation.dataset.id)
+        );
+
+        if(!row) return;
+
+        const newStatus = !isStatusActive(row.Statusas);
+        setAutomationUI(dashboardAutomation, newStatus);
+        toggleAutomation(row, sw, dashboardAutomation);
+        return;
+
+      }
+
+      sw.classList.toggle('active');
+
+      const indicator = sw.closest('.automation')?.querySelector('.indicator');
+
+      if(indicator){
+        indicator.classList.toggle('on');
+        indicator.classList.toggle('off');
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
